@@ -127,27 +127,59 @@ footer { background: var(--paper); border-color: var(--line); padding-inline: 12
   letter-spacing: .02em;
 }
 .gardenScene .wishLaunch {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  text-align: left;
-  left: 14px;
-  right: 14px;
-  bottom: 16px;
-  padding: 9px 12px;
-  min-height: 64px;
-  color: #31543a;
-  border: 1px solid #fff9dc;
-  border-radius: 20px;
-  background: #fff9e9ed;
-  backdrop-filter: blur(10px);
+  display: block;
+  left: 9%;
+  right: auto;
+  bottom: clamp(29px, 6%, 45px);
+  width: clamp(88px, 25%, 110px);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: #fff5de;
   text-shadow: none;
+  isolation: isolate;
 }
-.wishLaunch b { font-size: 17px; margin-right: auto; }
-.wishLaunch .wish-emblem { background: #e4ead1; padding: 9px; border-radius: 12px; }
-.wishLaunch .icon { width: 20px; height: 20px; background: transparent; border: 0; padding: 0; filter: none; }
-.wishLaunch .wish-status { font-size: 13px; color: #466449; }
+.wishLaunch::before {
+  content: "";
+  position: absolute;
+  inset: auto 17% -2% 24%;
+  height: 9%;
+  background: radial-gradient(ellipse, #34362162, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+.wishLaunch .mailbox-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wishLaunch b {
+  position: absolute;
+  top: 39.5%;
+  left: 63%;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  font-size: clamp(11px, 3.05vw, 14px);
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #693619;
+}
+.wishLaunch .wish-status {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #fff9e9ee;
+  border: 1px solid #fff9dc;
+  color: #35543b;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.4;
+}
 .wishDialog { color: #294938; border-radius: 25px; box-shadow: none; }
 .wishDialog .primary { background: #315841; }
 .wishDialog .wishReminder { color: #375541; }
@@ -225,6 +257,5 @@ footer { background: var(--paper); border-color: var(--line); padding-inline: 12
 @media (max-width: 350px) {
   main { padding-inline: 12px; }
   .homeHero h1 { font-size: 29px; }
-  .gardenScene .wishLaunch { padding-inline: 8px; }
   .task > button > small { font-size: 11px; }
 }

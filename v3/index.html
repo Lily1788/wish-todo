@@ -16,8 +16,8 @@
 .gardenScene .wishLaunch{background:transparent;border:0;padding:4px;text-shadow:0 1px 5px #18352d}.wishLaunch .icon{width:48px;height:48px;padding:11px;background:#d0dfabc4;border:1px solid #fffadccc;color:#254b38;filter:drop-shadow(0 3px 6px #193b3860)}.garden-screen .gardenScene{min-height:min(420px,calc(100dvh - 152px))}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.001ms!important}}
 </style>
-<link rel="stylesheet" href="styles.css">
-<script src="guide.js"></script>
+<link rel="stylesheet" href="styles.css?v=mailbox">
+<script src="guide.js?v=mailbox"></script>
 </head>
 <body><div class="app"><header></header><main></main><footer></footer></div><div id="toast" role="status"></div><dialog aria-labelledby="dialog-title"></dialog>
 <script>
@@ -99,7 +99,8 @@ function gardenPage(){
   const status=state.settled?'查看反馈':state.saved?n+'/5 滴水':'';
   const flowerCount=state.settled?3:0;
   const progress=status?'<span class="wish-status">'+status+'</span>':'';
-  return '<div class="art gardenScene"><img class="garden-backdrop" src="assets/garden.webp" width="760" height="1140" alt="暖阳下的林间花园，有池塘、花屋、橘猫和小红花"><div class="gardenHud"><span>'+icon('garden')+' 小红花 '+flowerCount+'</span></div><span class="shop-sign">花花小铺</span><span class="mature">还剩 22 小时成熟</span>'+btn('<span class="wish-emblem">'+icon('garden')+'</span><b>心愿待办</b>'+progress+icon('next'),'wish','wishLaunch','aria-haspopup="dialog"')+'</div>';
+  const mailbox='<img class="mailbox-art" src="assets/mailbox.webp" width="208" height="400" alt=""><b>心愿待办</b>'+progress;
+  return '<div class="art gardenScene"><img class="garden-backdrop" src="assets/garden.webp" width="760" height="1140" alt="暖阳下的林间花园，有池塘、花屋、橘猫和小红花"><div class="gardenHud"><span>'+icon('garden')+' 小红花 '+flowerCount+'</span></div><span class="shop-sign">花花小铺</span><span class="mature">还剩 22 小时成熟</span>'+btn(mailbox,'wish','wishLaunch','aria-haspopup="dialog"')+'</div>';
 }
 function reminderCopy(n){
   if(n===5)return '已浇满 5 滴水，可以让心愿开花了。';
@@ -129,7 +130,7 @@ function remindInGarden(){
   const stage=elapsed>=172800000?2:elapsed>=86400000?1:0;
   if(stage<=(state.reminderStage||0))return;
   state.reminderStage=stage;persist();
-  notify('你的心愿还差 '+(5-count())+' 滴水，点「心愿待办」继续。');
+  notify('你的心愿还差 '+(5-count())+' 滴水，点花园里的「心愿待办」信箱继续。');
 }
 const ready=(fallback='')=>count()===5?btn('让心愿开花','go:bloom','primary wide'):fallback?btn(fallback,'go:tasks','primary wide'):'';
 function taskPage(){

@@ -71,7 +71,7 @@ function createWishGuide(getState, getOpenTask) {
       if (reachedProject) return ['save', '[data-act="save"]', '把心愿存进花园', '点「存进花园」，把这个助学项目保存为一颗心愿种子。'];
     }
     if (page === 'garden' && saved) {
-      return ['wish', '[data-act="wish"]', '找回同一个心愿', '点「心愿待办」，打开刚刚保存的助学心愿。'];
+      return ['wish', '[data-act="wish"]', '找回同一个心愿', '点花园里的「心愿待办」信箱，打开刚刚保存的助学心愿。'];
     }
     if (page === 'tasks') {
       const drops = Object.keys(done).length;
