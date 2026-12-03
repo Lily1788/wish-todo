@@ -16,9 +16,9 @@
 .gardenScene .wishLaunch{background:transparent;border:0;padding:4px;text-shadow:0 1px 5px #18352d}.wishLaunch .icon{width:48px;height:48px;padding:11px;background:#d0dfabc4;border:1px solid #fffadccc;color:#254b38;filter:drop-shadow(0 3px 6px #193b3860)}.garden-screen .gardenScene{min-height:min(420px,calc(100dvh - 152px))}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.001ms!important}}
 </style>
-<link rel="stylesheet" href="styles.css?v=garden-motion">
+<link rel="stylesheet" href="styles.css?v=flower-only">
 <script src="guide.js?v=mailbox"></script>
-<script src="garden-motion.js"></script>
+<script src="garden-motion.js?v=flower-only"></script>
 </head>
 <body><div class="app"><header></header><main></main><footer></footer></div><div id="toast" role="status"></div><dialog aria-labelledby="dialog-title"></dialog>
 <script>
@@ -102,7 +102,7 @@ function gardenPage(){
   const flowerCount=state.settled?3:0;
   const progress=status?'<span class="wish-status">'+status+'</span>':'';
   const mailbox='<img class="mailbox-art" src="assets/mailbox.webp" width="208" height="400" alt=""><b>心愿待办</b>'+progress;
-  const movement='<canvas class="garden-animation" aria-hidden="true" hidden></canvas><div class="garden-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  const movement='<canvas class="garden-animation" aria-hidden="true" hidden></canvas>';
   return '<div class="art gardenScene"><img class="garden-backdrop" src="assets/garden.webp" width="760" height="1140" alt="暖阳下的林间花园，有池塘、花屋、橘猫和小红花">'+movement+'<div class="gardenHud"><span>'+icon('garden')+' 小红花 '+flowerCount+'</span></div><span class="shop-sign">花花小铺</span><span class="mature">还剩 22 小时成熟</span>'+btn(mailbox,'wish','wishLaunch','aria-haspopup="dialog"')+'</div>';
 }
 function reminderCopy(n){

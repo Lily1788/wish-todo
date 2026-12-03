@@ -1,5 +1,7 @@
 'use strict';
 
+const flowerFrame = { x: 495, y: 574, width: 178, height: 118 };
+
 const gardenVertexShader = `
 attribute vec2 position;
 varying vec2 uv;
@@ -12,49 +14,41 @@ void main() {
 const gardenFragmentShader = `
 precision mediump float;
 uniform sampler2D garden;
-uniform vec2 imageWindow;
+uniform vec2 imageSize;
+uniform vec4 frame;
 uniform float time;
 varying vec2 uv;
 
-// Work in the illustration's coordinates so the movement follows the artwork
-// even when the browser crops it to fit a different screen shape.
-vec2 sway(vec2 point, vec2 center, vec2 radius, vec2 root, float angle, float lift) {
-  vec2 stem = (point - root) * vec2(1.0, 1.5);
-  vec2 slope = vec2(-stem.y, stem.x) * angle;
-  float edge = length((point - center) / radius);
-  return (slope / vec2(1.0, 1.5) + vec2(0.0, lift)) * (1.0 - smoothstep(0.62, 1.0, edge));
+float petal(vec2 point, vec2 center, vec2 radii) {
+  float edge = length((point - center) / radii);
+  return 1.0 - smoothstep(0.65, 1.0, edge);
 }
 
 void main() {
-  vec2 point = (uv - 0.5) * imageWindow + 0.5;
-  vec2 offset = vec2(0.0);
+  vec2 point = frame.xy + uv * frame.zw;
 
-  // The red-flower character nods from its shoulders while its feet stay put.
-  float nod = sin(time * 1.82) * 0.125 + sin(time * 3.15 + 0.4) * 0.027;
-  float bob = sin(time * 1.82 - 0.65) * 0.006;
-  offset += sway(point, vec2(0.77, 0.575), vec2(0.20, 0.115), vec2(0.774, 0.680), nod, bob);
+  // Build a soft mask entirely within the face and petals painted in garden.webp.
+  // Transparent pixels reveal the unmodified image under this canvas.
+  float mask = petal(point, vec2(584.0, 653.0), vec2(54.0, 37.0));
+  mask = max(mask, petal(point, vec2(533.0, 655.0), vec2(35.0, 23.0)));
+  mask = max(mask, petal(point, vec2(547.0, 612.0), vec2(30.0, 28.0)));
+  mask = max(mask, petal(point, vec2(606.0, 607.0), vec2(32.0, 30.0)));
+  mask = max(mask, petal(point, vec2(638.0, 641.0), vec2(31.0, 26.0)));
+  if (mask <= 0.0) discard;
 
-  // Give the clumps of flowers different wind phases and keep their stems rooted.
-  offset += sway(point, vec2(0.07, 0.762), vec2(0.16, 0.119), vec2(0.075, 0.866), sin(time * 1.24 + 1.8) * 0.10, 0.0);
-  offset += sway(point, vec2(0.90, 0.725), vec2(0.12, 0.113), vec2(0.905, 0.813), sin(time * 1.53 + 0.7) * 0.115, 0.0);
-  offset += sway(point, vec2(0.200, 0.657), vec2(0.075, 0.065), vec2(0.200, 0.712), sin(time * 1.70 + 2.9) * 0.21, 0.0);
-  offset += sway(point, vec2(0.64, 0.673), vec2(0.071, 0.066), vec2(0.644, 0.724), sin(time * 1.21 + 1.1) * 0.12, 0.0);
-
-  // Mask the water movement to the pond, clear of the stones on its edge.
-  vec2 water = (point - vec2(0.154, 0.466)) / vec2(0.205, 0.047);
-  float distance = length(water);
-  float pond = 1.0 - smoothstep(0.53, 1.0, distance);
-  float wave = sin(distance * 17.0 - time * 3.7);
-  offset += vec2(sin(point.y * 325.0 - time * 3.4) * 0.0027, wave * 0.0007) * pond;
-
-  vec3 color = texture2D(garden, point + offset).rgb;
-  color += vec3(0.094, 0.135, 0.124) * pow(max(0.0, wave), 8.0) * pond;
-  gl_FragColor = vec4(color, 1.0);
+  // One relaxed nod with a pause. Its pivot is at the collar.
+  float beat = sin(clamp((mod(time, 5.2) - 0.5) / 2.1, 0.0, 1.0) * 3.141593);
+  float nod = beat * beat;
+  vec2 stem = point - vec2(585.0, 680.0);
+  vec2 offset = vec2(-stem.y, stem.x) * (0.088 * nod);
+  offset.y -= 2.1 * nod + 0.7 * sin(time * 1.6);
+  vec3 color = texture2D(garden, (point + offset * mask) / imageSize).rgb;
+  gl_FragColor = vec4(color, mask);
 }
 `;
 
 function createGardenPainter(canvas, photo) {
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false, powerPreference: 'low-power' });
   if (!gl) return null;
 
   const program = gl.createProgram();
@@ -86,24 +80,34 @@ function createGardenPainter(canvas, photo) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
-  const imageWindow = gl.getUniformLocation(program, 'imageWindow');
+  gl.uniform2f(gl.getUniformLocation(program, 'imageSize'), photo.naturalWidth, photo.naturalHeight);
+  const { x, y, width: frameWidth, height: frameHeight } = flowerFrame;
+  gl.uniform4f(gl.getUniformLocation(program, 'frame'), x, y, frameWidth, frameHeight);
   const time = gl.getUniformLocation(program, 'time');
-  const ratio = photo.naturalWidth / photo.naturalHeight;
+  let sceneWidth;
+  let sceneHeight;
 
   return {
     draw(seconds, width, height) {
-      // Cap resolution and frame rate to keep the background inexpensive on phones.
-      const scale = Math.min(window.devicePixelRatio || 1, 1.5, 640 / width, 1000 / height);
-      const renderWidth = Math.max(2, Math.round(width * scale));
-      const renderHeight = Math.max(2, Math.round(height * scale));
-      if (canvas.width !== renderWidth || canvas.height !== renderHeight) {
-        canvas.width = renderWidth;
-        canvas.height = renderHeight;
-        gl.viewport(0, 0, renderWidth, renderHeight);
+      if (width !== sceneWidth || height !== sceneHeight) {
+        sceneWidth = width;
+        sceneHeight = height;
+        // Match the centered object-fit: cover image underneath the patch.
+        const cover = Math.max(width / photo.naturalWidth, height / photo.naturalHeight);
+        const left = (width - photo.naturalWidth * cover) / 2 + x * cover;
+        const top = (height - photo.naturalHeight * cover) / 2 + y * cover;
+        const patchWidth = frameWidth * cover;
+        const patchHeight = frameHeight * cover;
+        Object.assign(canvas.style, {
+          left: left + 'px', top: top + 'px', width: patchWidth + 'px', height: patchHeight + 'px'
+        });
+        const density = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.max(2, Math.round(patchWidth * density));
+        canvas.height = Math.max(2, Math.round(patchHeight * density));
+        gl.viewport(0, 0, canvas.width, canvas.height);
       }
-      const fit = width / height / ratio;
-      gl.uniform2f(imageWindow, Math.min(fit, 1), Math.min(1 / fit, 1));
       gl.uniform1f(time, seconds);
+      gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
     dispose() {
@@ -158,7 +162,6 @@ function mountGardenMotion(scene) {
 
   function update() {
     const playing = visible && !document.hidden && !reduced.matches && width > 0 && height > 0;
-    scene.classList.toggle('garden-playing', playing);
     if (!playing) {
       cancelAnimationFrame(frame);
       frame = lastFrame = 0;
