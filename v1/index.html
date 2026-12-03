@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>心愿待办 · 公益概念演示</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#362723;background:#f2e8e2;--red:#c73242;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p{margin:0}h1{font-size:26px}h2{font-size:20px}h3{font-size:16px}small,.muted{font-size:13px;color:#745e55}button,input{font:inherit}button{border:0;background:#ffeae3;color:#8d332f;border-radius:99px;min-height:44px;padding:8px 13px;cursor:pointer;transition:transform .19s var(--ease);-webkit-tap-highlight-color:transparent}button:active{transform:scale(.965)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid #943641;outline-offset:2px}.primary{background:var(--red);color:white;font-weight:700}.wide{width:100%}.plain{background:transparent}.app{max-width:430px;margin:auto;background:#fff6f4;min-height:100dvh;display:flex;flex-direction:column;box-shadow:0 0 50px #79463814}header{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;text-align:center;background:#fffdfa;position:sticky;top:0;z-index:2;min-height:54px}.badge{font-size:11px;padding:3px 6px;background:#ffe8e5;color:#90343b;border-radius:20px;justify-self:center;white-space:nowrap}main{flex:1;padding:14px 15px 20px;min-width:0}.card{background:white;padding:16px;border-radius:18px;margin:11px 0;box-shadow:0 5px 18px #8352370a}.soft{background:#ffe9e5}.green{background:#f3f6e8}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.center{text-align:center}.art{border-radius:18px;overflow:hidden;position:relative}.art label{position:absolute;bottom:9px;right:9px;background:#fff8dd;padding:4px 8px;border-radius:20px;font-size:12px}svg{width:100%;height:auto;display:block}.icon{width:21px;height:21px;display:inline-block;vertical-align:middle;flex:none}.plant{width:90px;position:relative;flex:none}.large{width:170px;margin:auto}.drop{width:13px;position:absolute;left:45%;top:0;opacity:0}.water .drop{animation:drop .56s var(--ease)}.water .growth,.flower .growth{transform-box:fill-box;transform-origin:bottom;animation:grow .65s cubic-bezier(.2,1.4,.5,1) both}.water .growth{animation-delay:.24s}@keyframes drop{30%{opacity:1}80%{opacity:1;transform:translateY(44px)}100%{opacity:0;transform:translateY(48px) scale(1.5,.5)}}@keyframes grow{from{transform:scale(.55,.4);opacity:.5}to{transform:scale(1);opacity:1}}.enter{animation:enter .35s var(--ease) both}.enter:nth-child(2){animation-delay:40ms}.enter:nth-child(3){animation-delay:80ms}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.meter{height:11px;margin:8px 0;border-radius:15px;background:#f3ded9;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#f3a0aa,#d2394b);border-radius:inherit;transition:width .55s var(--ease)}.green .meter{background:#dfe9d7}.green .meter i{background:linear-gradient(90deg,#9eba70,#55884d)}footer{position:sticky;bottom:0;background:#fffdfa;padding:8px 11px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #f4e4de;z-index:1}.tabs,.donate{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.tabs{position:relative;isolation:isolate;gap:0}.thumb{position:absolute;width:33.333%;height:100%;border-radius:13px;background:#ffeae6;z-index:-1;transition:transform .4s cubic-bezier(.21,1.25,.42,1)}.tabs button{background:transparent;font-size:12px;color:#534740;display:grid;justify-items:center;gap:3px}.tabs [aria-current]{color:#b6293b;font-weight:bold}.save{background:#fff0e8;border-radius:14px;font-size:12px;padding:9px;margin-bottom:6px}.save button{flex:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{padding:0;border-radius:15px;overflow:hidden;text-align:left;background:white;color:inherit}.tile b,.tile small{display:block;padding:2px 9px}.tile b{padding-top:9px}.tile small{padding-bottom:9px}.task{border-bottom:1px solid #f3e8e4}.task:last-child{border:0}.task>button{width:100%;text-align:left;background:white;color:inherit;padding:11px 0;border-radius:0}.glyph{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:11px;background:#ffeddf;color:#ad4a37}.taskbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s var(--ease)}.taskbody.open{grid-template-rows:1fr}.clip{min-height:0;overflow:hidden}.inner{padding-bottom:13px}.choice{width:100%;display:block;text-align:left;margin:6px 0;background:#f5f1ed;color:#48362c;border-radius:12px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:9px 0}.days span{background:white;text-align:center;padding:5px 0;border-radius:9px;font-size:12px}.days b{display:block;font-size:14px}.days span:nth-child(4){background:#ffdbd7}.sub{margin:5px 0}.sub button{padding:3px 8px;border-radius:8px}.sub [aria-pressed=true]{background:#e7f0df;color:#35663c}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.photos button{border-radius:9px;padding:0;overflow:hidden}.story{font-size:14px;line-height:1.75}.meta{padding:9px 0;border-bottom:1px solid #f1e8e4}.meta:last-child{border:0}.amount{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}.filters{display:flex;gap:5px;flex-wrap:wrap}.reset{background:transparent;text-decoration:underline}.banner{margin-bottom:9px}dialog{border:0;border-radius:17px;color:inherit;width:min(90vw,350px);padding:18px}dialog::backdrop{background:#432e2966}dialog .row{flex-wrap:wrap;margin-top:10px}#toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:90vw;z-index:5;padding:9px 14px;background:#49342e;color:white;border-radius:12px;font-size:14px}#toast:empty{display:none}.guide{display:none}.search{display:flex;background:white;border-radius:14px;margin:10px 0;padding:5px}.search input{border:0;flex:1;min-width:0;padding:7px;background:transparent}
+::view-transition-group(wish){animation-duration:520ms;animation-timing-function:var(--ease)}
+.photoCover{margin:0}.photoFrame{position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:18px;background:#e6d7c9}.photoFrame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 56%}.photoCover figcaption{margin:4px 2px 0;color:#745e55;font-size:11px}.photoCover a{color:inherit}
+.tile .photoFrame{border-radius:0}.photoFrame .photoTag{position:absolute;right:8px;bottom:7px;padding:3px 7px;border-radius:12px;background:#fff5dc;color:#67463a;font-size:11px}.flowerHop{animation:flowerHop 3.1s infinite}.catBreath,.catTail{transform-box:fill-box;transform-origin:bottom center}.catBreath{animation:catBreath 3s ease-in-out infinite}.catTail{animation:catTail 4.8s ease-in-out infinite;transform-origin:right center}@keyframes flowerHop{0%,55%,74%,100%{transform:translateY(0)}65%{transform:translateY(-15px)}80%{transform:translateY(-5px)}87%{transform:translateY(0)}}@keyframes catBreath{50%{transform:scaleY(1.055)}}@keyframes catTail{55%,80%{transform:rotate(0)}65%{transform:rotate(-13deg)}72%{transform:rotate(7deg)}}
+.garden-screen{display:flex;flex-direction:column}.garden-screen .gardenScene{flex:1;min-height:420px;height:calc(100dvh - 152px);max-height:760px}.garden-screen .gardenScene>svg{height:100%;width:100%;object-fit:cover}.gardenScene .wishLaunch{position:absolute;bottom:14px;left:14px;display:grid;justify-items:center;gap:3px;background:#234c3bdd;color:#fff;padding:6px 10px;border:1px solid #faffd969;border-radius:23px;font-size:12px;min-width:69px;view-transition-name:wish}.wishLaunch .icon{width:28px;height:28px;background:#c4d49655;border-radius:50%;padding:4px}.wishLaunch small{color:#f8efad;font-size:10px;line-height:1.15}.wishDialog{background:linear-gradient(160deg,#f9f6db,#e6edcc);border:1px solid #fff8d6;color:#294938;padding:20px;border-radius:25px;box-shadow:0 18px 55px #17372955}.wishDialog::backdrop{background:#203e3280}.wishDialog .primary{background:#356848}.wishDialog .row.wishHead{margin:0 0 8px}.wishDialog .plant{width:74px}.wishDialog .wishReminder{margin:6px 0 13px;padding:8px 10px;border-radius:10px;background:#dbe5bf;color:#375541;font-size:12px}.wishDialog[open]{animation:wish-pop .34s cubic-bezier(.22,1.27,.45,1) both}@keyframes wish-pop{from{opacity:0;scale:.92;translate:0 14px}to{opacity:1;scale:1;translate:0 0}}
+.gardenScene{background:#254e40;box-shadow:0 12px 30px #315b342b}.gardenScene svg{aspect-ratio:4/5}.gardenHud{position:absolute;inset:15px 14px auto;display:flex;justify-content:space-between;align-items:center;gap:6px;color:white}.gardenHud span{border-radius:30px;background:#244c3ee8;padding:7px 11px;font-size:12px}.gardenHud b{font-size:15px}.gardenScene .mature{position:absolute;left:13%;top:67%;background:#294c33e8;color:#fff;border-radius:20px;font-size:11px;padding:4px 8px}.pondRipple{transform-box:fill-box;transform-origin:center;animation:pond 3.6s ease-out infinite}.pondRipple:nth-child(2){animation-delay:-1.8s}.sunflower{transform-origin:138px 385px;animation:sway 4.7s ease-in-out infinite alternate}.glint{animation:glint 3.3s ease-in-out infinite alternate}.gardenWish{position:relative;margin:-5px 9px 9px;padding:15px 14px;background:#fffcf2;border:1px solid #f4ebd4;box-shadow:0 9px 21px #35462912}.gardenWish .primary{background:#346c49}.gardenWish .plant{width:75px}.taskbody .inner{opacity:0;transform:translateY(-5px);transition:opacity .24s ease,transform .35s var(--ease)}.taskbody.open .inner{opacity:1;transform:none}.miniScene{max-height:105px;overflow:hidden}.miniScene svg{margin-top:-34px}@keyframes pond{from{transform:scale(.61);opacity:.7}to{transform:scale(1.15);opacity:0}}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes glint{from{opacity:.35}to{opacity:.9}}
+@media(min-width:900px){.guide{display:block;position:fixed;right:calc(50% + 245px);width:185px;top:23vh;color:#714d42}.guide ol{padding-left:19px;font-size:14px}.guide li{padding:4px 0}.guide [aria-current]{color:#a72d3b;font-weight:750}}
+.homeHero{background:radial-gradient(ellipse at top right,#ffe9bc,transparent 55%),linear-gradient(135deg,#ffcfcd,#fff1eb);color:#823139}.mascot{width:73px;flex:none}.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}.quick button{border-radius:13px;padding:8px 2px;display:grid;justify-items:center;gap:4px;font-size:13px}.quick .icon{width:23px;height:23px}.projectArt svg{min-height:180px;object-fit:cover}.stage{background:radial-gradient(ellipse at center bottom,#ecf4c1,#dceac4);border-radius:14px;padding:2px 9px}.splash{position:absolute;left:24%;right:24%;top:80%;height:12%;border:2px solid #63adbb;border-radius:50%;opacity:0;pointer-events:none}.water .splash{animation:splash 430ms .39s both}.flower .growth ellipse{animation:petal-open .62s var(--ease) both;transform-origin:61px 34px}.flower .growth ellipse:nth-of-type(even){animation-delay:70ms}@keyframes splash{0%{opacity:.8;scale:.3 .65}100%{opacity:0;scale:1.3 1.1}}@keyframes petal-open{from{scale:.55;opacity:.4}to{scale:1;opacity:1}}
+.gardenScene .wishLaunch{background:transparent;border:0;padding:4px;text-shadow:0 1px 5px #18352d}.wishLaunch .icon{width:48px;height:48px;padding:11px;background:#d0dfabc4;border:1px solid #fffadccc;color:#254b38;filter:drop-shadow(0 3px 6px #193b3860)}.garden-screen .gardenScene{min-height:min(420px,calc(100dvh - 152px))}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.001ms!important}}
+</style>
+<body><aside class="guide"></aside><div class="app"><header></header><main></main><footer></footer></div><div id="toast" role="status"></div><dialog aria-labelledby="dialog-title"></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const project='乌蒙山区一帮一助学', key='wish-todo-v1';
+const initial=()=>({page:'project',saved:false,done:{},edits:[false,false,false],steps:false,settled:null,archive:null});
+let state=initial();
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.done&&Array.isArray(saved.edits))state={...state,...saved};}catch{}
+let open='',filter='全部',query='',toastTimer,frame,syncing=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch{}};
+const count=()=>Object.keys(state.done).length;
+const left=()=>82935-(state.settled?20000:0);
+const money=cents=>(cents/100).toFixed(2);
+const pct=cents=>((239900-cents)*100/239900).toFixed(1);
+const date=d=>new Date(d).toLocaleString('zh-CN',{hour12:false});
+const iconPaths={home:'M3 11 12 4l9 7v9h-6v-6H9v6H3z',garden:'M12 21v-8m0 7q-7-7-8-3 2 4 8 3m0 0q7-7 8-3-2 4-8 3M12 4c-2-4-7 0-4 2-5 0-5 5 0 5-1 4 4 5 4 2 2 4 6 1 4-2 5 0 5-5 0-5 3-3-2-6-4-2z',mine:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm-4-7q4 4 8 0M8 9v1m8-1v1',back:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',book:'M12 6C9 3 5 4 3 5v14c4-2 6-1 9 1 3-2 5-3 9-1V5c-2-1-6-2-9 1zm0 0v14',video:'M3 5h18v14H3zm7 3 6 4-6 4z',shoe:'M3 15c5 0 5-4 7-8l4 4 5 1q3 1 2 6H3z',paw:'M7 15q5-6 10 0c4 5-1 6-5 4-4 2-9 1-5-4zM5 10v-2m5 0V5m5 3V5m4 5V8',list:'M5 3h14v18H5zm3 5h8m-8 4h8m-8 4h5'};
+const icon=k=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+iconPaths[k]+'" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const btn=(label,action,cls='',extra='')=>'<button type="button" data-act="'+action+'" class="'+cls+'" '+extra+'>'+label+'</button>';
+const card=(html,cls='')=>'<section class="card '+cls+'">'+html+'</section>';
+const meter=(value,label='心愿浇水进度')=>'<div class="meter" role="progressbar" aria-label="'+label+'" aria-valuenow="'+value+'"><i style="width:'+value+'%"></i></div>';
+const petals=(x,y,r,c)=>Array.from({length:8},(_,i)=>'<ellipse cx="'+x+'" cy="'+(y-r)+'" rx="'+r*.55+'" ry="'+r*.8+'" fill="'+c+'" transform="rotate('+i*45+' '+x+' '+y+')"/>').join('');
+const mascot=()=>'<svg class="mascot" viewBox="0 0 100 100" aria-hidden="true">'+petals(50,49,24,'#ef655d')+'<circle cx="50" cy="49" r="19" fill="#fff3d9"/><path d="M43 47v2m14-2v2m-10 5q3 3 6 0" stroke="#824d44" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+function plant(n,mode=''){
+  const tall=n>=3, flower=mode.includes('flower');
+  return '<div class="plant '+mode+'"><svg viewBox="0 0 120 108" aria-hidden="true"><ellipse cx="60" cy="96" rx="39" ry="9" fill="#e3c9a4"/><ellipse cx="60" cy="94" rx="24" ry="5" fill="#bf956f"/><g class="growth">'+(n?'<path d="M60 94Q56 71 61 '+(tall?33:63)+'" stroke="#608e50" stroke-width="4" fill="none"/><path d="M59 81Q40 81 35 65Q55 65 59 81m2-7q9-20 22-14-7 13-22 14" fill="#82a953"/>':'<ellipse cx="59" cy="88" rx="10" ry="7" fill="#ae704a" transform="rotate(-19 59 88)"/>')+(flower?petals(61,34,14,'#ee6a66')+'<circle cx="61" cy="34" r="10" fill="#ffcd75"/>':tall?'<ellipse cx="61" cy="35" rx="'+(n===5?11:7)+'" ry="'+(n===5?14:9)+'" fill="'+(n===5?'#e88278':'#c0ce82')+'"/>':'')+'</g></svg><svg class="drop" viewBox="0 0 20 25" aria-hidden="true"><path d="M10 0Q7 9 2 13a10 8 0 1 0 16 0Q12 6 10 0" fill="#50aacb"/></svg></div>';
+}
+function scene(kind){
+  const garden=kind==='garden', letter=kind==='letter';
+  const details=garden?'<ellipse cx="105" cy="150" rx="74" ry="24" fill="#73b9aa"/><ellipse cx="105" cy="148" rx="58" ry="14" fill="#9ed4c0"/><path d="M274 173v-61m0 52q-24-24-36-15 5 13 36 15m0-10q19-24 33-15-7 12-33 15" fill="#77a450" stroke="#547e4c" stroke-width="3"/>'+petals(274,111,15,'#f5c84e')+'<circle cx="274" cy="111" r="10" fill="#9b673a"/><path d="M0 0q88 0 112 57Q51 66 0 32M400 0q-83 0-111 54 57 9 111-27" fill="#5d8a55"/>':letter?'<g transform="translate(142 55) rotate(-8 57 43)"><rect width="116" height="86" rx="9" fill="#fff4df"/><path d="M0 7l58 46L116 7M0 81l43-39m73 39L73 42" stroke="#d1987e" stroke-width="3" fill="none"/><circle cx="58" cy="53" r="11" fill="#df5d66"/></g>':'<path d="M62 200q100-33 137-69h22q-19 40-92 69" fill="#e3b991"/><path d="M166 106h110v52H166z" fill="#f8dfb2"/><path d="m150 108 71-40 69 40z" fill="#b66056"/><path d="M209 128h22v30h-22m-33-31h19v15h-19m71-15h19v15h-19" fill="#6f9d93"/><path d="M94 155v-40m239 47v-51" stroke="#596f51" stroke-width="6"/><circle cx="94" cy="113" r="19" fill="#8ca16f"/><circle cx="333" cy="110" r="23" fill="#7f9b69"/>';
+  return '<svg viewBox="0 0 400 200" role="img" aria-label="'+(garden?'花园池塘和向日葵':letter?'助学反馈信件':'乌蒙山区校园')+'"><path fill="'+(garden?'#e5eeb5':'#f8d1ad')+'" d="M0 0h400v200H0z"/><circle cx="306" cy="48" r="24" fill="#fff0c4"/><path d="M0 121q68-82 150-27t128 5q61-56 122-12v113H0" fill="'+(garden?'#83a667':'#92ab8f')+'"/><path d="M0 153q80-55 158-16t137-10q63-29 105 1v72H0" fill="'+(garden?'#a9c475':'#6f9580')+'"/><path d="M0 187q119-48 225-22t175-7v42H0" fill="'+(garden?'#c3d07d':'#527966')+'"/>'+details+'</svg>';
+}
+const art=(kind,tag='')=>'<div class="art">'+scene(kind)+(tag?'<label>'+tag+'</label>':'')+'</div>';
+const classroomPhoto=(tag='')=>'<div class="photoFrame">'+scene('school')+'<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Students_learning_in_China_%286416178725%29.jpg/960px-Students_learning_in_China_%286416178725%29.jpg" width="960" height="720" alt="贵州西江乡村课堂实拍" referrerpolicy="no-referrer" onerror="this.hidden=true">'+(tag?'<span class="photoTag">'+tag+'</span>':'')+'</div>';
+const photoCredit='<figcaption>贵州西江乡村课堂 · 演示配图（画面裁切） · <a href="https://commons.wikimedia.org/wiki/File:Students_learning_in_China_(6416178725).jpg">Thomas Galvez</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>';
+const classroomFigure=tag=>'<figure class="photoCover">'+classroomPhoto(tag)+photoCredit+'</figure>';
+function gardenArt(){
+  const stones=Array.from({length:16},(_,i)=>{
+    const t=(i+1)/17, x=139+88*Math.cos(t*Math.PI), y=375+30*Math.sin(t*Math.PI);
+    return '<ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="4" fill="'+['#a8b696','#95a185','#bbc4a0'][i%3]+'" transform="rotate('+((i%5-2)*8)+' '+x+' '+y+')"/>';
+  }).join('');
+  const meadow=Array.from({length:38},(_,i)=>{
+    const x=(i*71+17)%400,y=198+(i*47)%256;
+    return '<path d="M'+x+' '+y+'q-2-8-7-10m7 10q1-9 5-12" fill="none" stroke="'+(i%2?'#7d9b51':'#dfdf90')+'" stroke-width="2" opacity=".55"/>';
+  }).join('');
+  const leaves=[[7,34,-37,67],[58,4,43,67],[103,23,-23,54],[163,-1,25,43],[226,-4,-31,48],[305,19,22,75],[367,32,-31,56],[403,93,41,62],[-14,163,-48,61],[6,245,-39,49],[389,485,-25,91],[-4,485,40,84]].map(([x,y,r,l],i)=>'<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M0 0Q'+l+' -54 '+l*1.6+' 0Q'+l*.8+' 49 0 0Z" fill="url(#leaf-'+(i%2)+')"/><path d="M3 0q'+l*.6+' -10 '+l*1.42+' 0" stroke="#b4ca81" stroke-opacity=".16" fill="none"/></g>').join('');
+  return `<svg viewBox="0 0 400 500" role="img" aria-label="林间花园，左边有池塘和向日葵，右边有花花小铺">
+  <defs>
+    <linearGradient id="grove" x2=".45" y2="1"><stop stop-color="#163f39"/><stop offset=".5" stop-color="#548452"/><stop offset="1" stop-color="#a5bc72"/></linearGradient>
+    <radialGradient id="grass" cx=".42" cy=".2" r=".78"><stop stop-color="#edf195"/><stop offset=".51" stop-color="#afc66b"/><stop offset="1" stop-color="#668e53"/></radialGradient>
+    <linearGradient id="water" x2=".25" y2="1"><stop stop-color="#487e76"/><stop offset="1" stop-color="#97d7bc"/></linearGradient>
+    <linearGradient id="path" x2=".3" y2="1"><stop stop-color="#d0d9a9"/><stop offset="1" stop-color="#a8b896"/></linearGradient>
+    <linearGradient id="wood" x2="1" y2=".3"><stop stop-color="#dfbc7f"/><stop offset=".58" stop-color="#9b6b4e"/><stop offset="1" stop-color="#754e3f"/></linearGradient>
+    <linearGradient id="roof" x2=".2" y2="1"><stop stop-color="#adca6b"/><stop offset="1" stop-color="#375f46"/></linearGradient>
+    <linearGradient id="leaf-0" x2=".6" y2="1"><stop stop-color="#598349"/><stop offset="1" stop-color="#244e3d"/></linearGradient>
+    <linearGradient id="leaf-1" x2=".5" y2="1"><stop stop-color="#7b9b4e"/><stop offset="1" stop-color="#355d42"/></linearGradient>
+    <radialGradient id="sunwash"><stop stop-color="#fff4ab" stop-opacity=".64"/><stop offset="1" stop-color="#fff4ab" stop-opacity="0"/></radialGradient>
+    <radialGradient id="petals"><stop stop-color="#ffe994"/><stop offset="1" stop-color="#efb840"/></radialGradient>
+    <radialGradient id="redPetal" cx="38%" cy="26%" r="76%"><stop stop-color="#ffa079"/><stop offset=".43" stop-color="#e96a54"/><stop offset=".82" stop-color="#c94536"/><stop offset="1" stop-color="#9f362c"/></radialGradient>
+    <radialGradient id="flowerFace" cx="35%" cy="27%" r="76%"><stop stop-color="#fffbe9"/><stop offset=".59" stop-color="#f1dcb6"/><stop offset="1" stop-color="#d1aa87"/></radialGradient>
+    <radialGradient id="catFur" cx="38%" cy="20%" r="83%"><stop stop-color="#f8d5a1"/><stop offset=".46" stop-color="#e8ac6e"/><stop offset="1" stop-color="#ae7045"/></radialGradient>
+    <radialGradient id="catBed" cx="38%" cy="20%" r="90%"><stop stop-color="#f8e3bd"/><stop offset=".5" stop-color="#e6c698"/><stop offset="1" stop-color="#b8976e"/></radialGradient>
+    <linearGradient id="denim" x2="1" y2=".8"><stop stop-color="#a6bac1"/><stop offset=".53" stop-color="#6d919f"/><stop offset="1" stop-color="#416472"/></linearGradient>
+    <radialGradient id="contact"><stop stop-color="#183b33" stop-opacity=".55"/><stop offset="1" stop-color="#183b33" stop-opacity="0"/></radialGradient>
+    <filter id="gardenGrain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="2" seed="9" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <path fill="url(#grove)" d="M0 0h400v500H0z"/>
+  <g opacity=".38" fill="#2c5547"><path d="M46 0h27l-8 226-16 1zm78 0h23l8 222-21 5zm94 0h28l-14 233-17-11zm96 0h21l-4 223-18 9z"/><path d="M0 93q81-34 142 10t145-5q61-43 113-33v125H0z"/></g>
+  <path d="M0 191q78-81 155-29t135-6q61-38 110-18v362H0z" fill="url(#grass)"/>
+  <path d="M0 239q110-34 180 20c31 25 38 54 94 66 40 8 91 22 126 54v63c-48-64-98-68-153-77-74-12-78-53-112-75Q80 253 0 280z" fill="url(#path)"/>
+  <ellipse cx="97" cy="192" rx="80" ry="35" fill="#587966"/><ellipse cx="97" cy="188" rx="72" ry="28" fill="url(#water)"/>
+  <g fill="none" stroke="#d8f4d8" stroke-width="2"><ellipse class="pondRipple" cx="96" cy="187" rx="54" ry="13"/><ellipse class="pondRipple" cx="96" cy="187" rx="46" ry="11"/></g>
+  <path d="M54 192q13-7 23 1-11 7-23-1m62-15q11-7 19 0-8 7-19 0" fill="#7eaa59"/><path d="M85 195q13-9 25-3l-4 3 4 3q-14 3-25-3" fill="#ffd392"/>
+  <ellipse cx="296" cy="299" rx="111" ry="35" fill="url(#contact)"/>
+  <path d="M234 287q17-14 19-34l-1-66q15-32 48-32 37 1 52 36l8 65q7 20 21 27-52 17-147 4z" fill="url(#wood)"/>
+  <path d="M247 281q15-12 15-40v-44m51-17q-7 23-4 38m30-32q-4 29 4 53l7 28m-2-80q-2 26 5 46l7 29m-32-35q-3 21 4 47" stroke="#593d31" stroke-opacity=".31" fill="none" stroke-linecap="round"/><path d="M257 199q15-31 46-34m37 73q2 21 10 32" stroke="#f3d29d" stroke-opacity=".42" stroke-width="2" fill="none"/>
+  <path d="M261 259q-2-34 16-39 27-8 31 23v35h-49z" fill="#68483d"/><path d="M265 277v-31q3-23 19-23 19 3 20 23v31z" fill="#c28e62"/><path d="M275 230v44m12-49v49m12-41v41" stroke="#9c694d" stroke-width="2"/><circle cx="294" cy="254" r="2.6" fill="#ffdc9a"/>
+  <circle cx="326" cy="207" r="17" fill="#6c4e3b"/><circle cx="326" cy="207" r="13" fill="#ffe4a2"/><path d="M313 207h26m-13-13v26" stroke="#a67354" stroke-width="3"/>
+  <path d="M233 284q46-14 76-1l23 12q-41 15-93 4l-10-7z" fill="#dbbc83"/>
+  <path d="M216 200q19-52 69-76 41-12 71 24 17 22 47 38-38 19-70-8-19 30-49-1-25 37-68 23z" fill="url(#roof)"/><path d="M220 196q40-37 70-54m-8 33q20-24 21-41m28 43q-6-25-18-41" stroke="#d4e495" stroke-opacity=".43" stroke-width="3" fill="none"/>
+  <g transform="translate(266 128) rotate(6)"><rect x="-8" y="-13" width="106" height="27" rx="7" fill="#73503b"/><rect x="-8" y="-16" width="106" height="26" rx="6" fill="#ebc78c"/><text x="45" y="3" text-anchor="middle" font-size="14" font-weight="700" fill="#614431">花花小铺</text></g>
+  <g fill="#a6c476"><ellipse cx="220" cy="276" rx="15" ry="26" transform="rotate(19 220 276)"/><ellipse cx="208" cy="285" rx="10" ry="16" transform="rotate(-19 208 285)"/><ellipse cx="363" cy="291" rx="12" ry="18"/></g>
+  <ellipse cx="137" cy="373" rx="91" ry="38" fill="#91aa5b"/><ellipse cx="137" cy="366" rx="82" ry="32" fill="#b8cc70"/>${stones}${meadow}
+  <ellipse class="glint" cx="139" cy="352" rx="140" ry="95" fill="url(#sunwash)" opacity=".54"/>
+  <g class="sunflower"><path d="M138 380q1-27-1-58" stroke="#56814c" stroke-width="4" fill="none"/><path d="M138 363q-13-24-34-18 8 15 34 18m0-8q17-20 33-16-8 14-33 16" fill="#6b974e"/>${petals(137,323,14,'url(#petals)')}<circle cx="137" cy="323" r="10" fill="#8b5e37"/><circle cx="137" cy="323" r="6" fill="#705030"/></g>
+  <g>${leaves}</g><g class="glint" fill="#ffeaa4"><circle cx="178" cy="264" r="2.1"/><circle cx="218" cy="318" r="2.5"/><circle cx="77" cy="314" r="1.8"/><circle cx="206" cy="112" r="2"/></g>
+  <g transform="translate(71 270)" role="img" aria-label="睡在软垫上的橘猫">
+    <ellipse cy="16" rx="42" ry="15" fill="url(#contact)"/><ellipse cy="10" rx="35" ry="15" fill="#b6976e"/><ellipse cy="6" rx="35" ry="13" fill="url(#catBed)"/><ellipse cy="6" rx="26" ry="8" fill="url(#contact)"/>
+    <g class="catBreath"><ellipse cx="-6" cy="-4" rx="23" ry="15" fill="url(#catFur)"/><path d="M-20-14q8 4 7 12m3-15q6 4 6 11m3-11q6 4 5 8" stroke="#aa663e" stroke-opacity=".58" stroke-width="3" fill="none" stroke-linecap="round"/><path class="catTail" d="M-17-1q-16 10 12 14 10 1 15-4" stroke="#bf864e" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M3-6 6-20l9 8 11-5v14" fill="url(#catFur)"/><path d="m7-17 5 5-6 2m18-5-5 4 5 2" fill="#d79d7c"/><ellipse cx="16" cy="-4" rx="14" ry="11" fill="url(#catFur)"/><ellipse cx="16" cy="1" rx="8" ry="4" fill="#f6dbaf"/><path d="M8-4q2 2 4 0m6 1q2 2 4 0m-7 3 2 1m-6 1-8-1m8 3-7 2m17-3 8-1m-8 3 7 2" stroke="#78513d" stroke-width=".65" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="8" rx="10" ry="4" fill="url(#catBed)"/></g>
+  </g>
+  <g transform="translate(316 350)" role="img" aria-label="蹦蹦跳跳的小红花">
+    <ellipse cy="13" rx="28" ry="8" fill="url(#contact)"/>
+    <g class="flowerHop"><path d="M-11 4v7m20-7v7" stroke="#ca9349" stroke-width="8" stroke-linecap="round"/><path d="M-13 8h3m17 0h3" stroke="#f8cc80" stroke-width="2" stroke-linecap="round"/><rect x="-14" y="-16" width="28" height="23" rx="9" fill="url(#denim)"/><path d="M-12-10q-7 2-10-4m32 5q7 1 12-4" stroke="#f0dcba" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-9-11h18m-7 3v8m-11-7q3 3 6 2" fill="none" stroke="#bdd0ce" stroke-opacity=".74"/>${petals(0,-31,13,'url(#redPetal)')}<circle cy="-31" r="11" fill="url(#flowerFace)"/><path d="M-5-33v1m10-1v1m-8 4q3 3 6 0" fill="none" stroke="#784638" stroke-width="1.6" stroke-linecap="round"/></g>
+  </g>
+  <rect width="400" height="500" filter="url(#gardenGrain)" opacity=".12" style="mix-blend-mode:soft-light" pointer-events="none"/>
+  </svg>`;
+}
+const taskList=[['caption','校对字幕','产出型任务 · 校对项目记录字幕','video'],['quiz','每日益答','学习一个公益小知识','book'],['steps','运动捐步','每日 6,000 步，走路也能做公益','shoe'],['animal','野生动物标注','识别红外相机里的梅花鹿','paw'],['read','读一篇文章','了解助学金如何使用','book']];
+const lines=[['这张','课昨','课桌','陪我写完每一次作业。'],['放学后，我们一起打','蓝球','篮球','。'],['','他门','他们','说，下学期还想参加读书会。']];
+function camera(i){
+  const animal=i===1?'<ellipse cx="51" cy="40" rx="21" ry="10" fill="#b9bdaf"/><path d="m66 41 11-19 10 2m-18 15-2 22m-29-18-3 18m42-39-2-13m2 9 7-10m-10 7-5-7" stroke="#b9bdaf" stroke-width="3" fill="none"/><path d="M40 38h1m7 5h1m8-7h1m5 6h1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>':i===0?'<ellipse cx="51" cy="48" rx="23" ry="11" fill="#a4a99f"/><path d="m65 44 17 7-14 5m-28-5-3 15m22-13 1 11" stroke="#a4a99f" stroke-width="4"/>':'';
+  return '<svg viewBox="0 0 110 74" role="img" aria-label="'+['低矮长鼻动物','长腿、分叉角和斑点的动物','树木和空地'][i]+'"><path fill="#394643" d="M0 0h110v74H0z"/><path d="M0 59 110 46v28H0" fill="#667065"/><path d="m15 0 3 60m77-60-8 54M32 0l-5 36" stroke="#829184" stroke-width="5"/>'+animal+'<path d="M5 16V5h11m78 0h11v11M5 58v11h11m78 0h11V58" fill="none" stroke="#c8cec0"/></svg>';
+}
+function taskContent(id){
+  const choice=(text,correct)=>btn(text,(correct?'done:':'retry:')+id,'choice');
+  switch(id){
+    case 'caption':return classroomFigure('字幕练习 · 模拟画面')+'<p class="story">点字幕中的词语，选择正确写法。</p>'+lines.map(([a,b,c,d],i)=>'<div class="sub">'+a+btn(state.edits[i]?c:b,'edit:'+i,'','aria-pressed="'+state.edits[i]+'"')+d+'</div>').join('')+btn('提交字幕校对','done:caption','primary wide',state.edits.every(Boolean)?'':'disabled');
+    case 'quiz':return card('<h3>传统四大名绣不包括哪一种？</h3>'+choice('苏绣',false)+choice('湘绣',false)+choice('串珠绣',true),'soft');
+    case 'steps':return '<small>今日步数 · 模拟</small><div class="amount"><span id="steps">'+(state.steps?'6,214':'0')+'</span> <small>步</small></div><p id="step-status" class="muted">'+(state.steps?'已达标，可确认捐步':'目标 6,000 步')+'</p>'+btn(state.steps?'确认捐步':'同步今日步数',state.steps?'done:steps':'sync','primary wide');
+    case 'animal':return '<p class="story">选出拍到梅花鹿的画面。</p><div class="photos">'+[0,1,2].map(i=>btn(camera(i)+'画面 '+(i+1),i===1?'done:animal':'retry:animal')).join('')+'</div>';
+    case 'read':return '<h3>一份助学金，陪伴一段上学路</h3><p class="story">乌蒙山区的孩子们，有的要沿着山路走很久才到学校。一份稳定的助学支持，可以补贴学习用品和在校生活开支，让家庭少一分负担。项目志愿者先走访家庭，了解学生需求，再与学校一起跟进就读情况。助学金到账后，执行机构定期核对发放记录，并在保护学生隐私的前提下回传进展。来自花园的一次次行动，让更多人有机会了解这段上学路。</p><h3>这份助学金主要用于什么？</h3>'+choice('学习和在校生活开支',true)+choice('建设旅游设施',false);
+  }
+}
+function projectPage(){
+  const cover=classroomFigure();
+  return cover+card('<h3>还差 <span id="money">'+money(left())+'</span> 元即可筹满 1 年助学金</h3>'+meter(pct(left()),'模拟项目进度')+'<div class="row between muted"><span>模拟项目进度 <b>'+pct(left())+'%</b></span><span>目标 2,399 元</span></div>','soft enter')+card('<h1>'+project+'</h1><p class="story">支持山区学子一年的学习和生活费用。</p><div class="meta"><b>已有 1,002 人收到善款</b> <small>演示数据</small></div>','enter')+card('<div class="meta">善款接收 · 成都市锦江区社会组织发展基金会</div><div class="meta">执行机构 · 古蔺县点燃公益发展中心</div>','story enter');
+}
+function homePage(){
+  const show=!query||(project+'为困境生捐1年助学金').includes(query);
+  return card('<div class="row">'+mascot()+'<div><h1>腾讯公益</h1><small>戴上小红花</small></div></div>','homeHero')+'<form class="search"><input name="q" aria-label="搜索公益项目" placeholder="搜索感兴趣的公益项目"><button>搜索</button></form>'+card('<div class="row between"><h2>日行一善</h2><h3>长期支持</h3></div><div class="quick">'+btn(icon('shoe')+'运动捐步','entry:steps')+btn(icon('book')+'每日益答','entry:quiz')+btn(icon('garden')+'一对一','go:project')+'</div>','enter')+'<h2 class="banner">为你推荐</h2><div class="grid">'+(show?btn(classroomPhoto('演示配图')+'<b>为困境生捐 1 年助学金</b><small>'+pct(left())+'% · 模拟进度</small>','go:project','tile'):'<p class="muted">未找到相关项目</p>')+(!query?btn('<div class="miniScene">'+gardenArt()+'</div><b>小红花花园</b><small>查看我的心愿</small>','go:garden','tile'):'')+'</div>';
+}
+function gardenPage(){
+  const n=count();
+  const status=state.settled?'查看反馈':state.saved?n+'/5 滴水':'';
+  return '<div class="art gardenScene">'+gardenArt()+'<div class="gardenHud"><span><b>小红花花园</b></span><span>小红花 '+(state.settled?3:0)+'</span></div><span class="mature">还剩 22 小时成熟</span>'+btn(icon('garden')+'<b>心愿待办</b>'+(status?'<small>'+status+'</small>':''),'wish','wishLaunch','aria-haspopup="dialog"')+'</div>';
+}
+function reminderCopy(n){
+  if(n===5)return '已浇满 5 滴水，可以让心愿开花了。';
+  const start=state.savedAt||Date.now();
+  const elapsed=Date.now()-start;
+  const hour=3600000;
+  if(elapsed>=48*hour)return '心愿还在等你。再次打开花园时可继续浇水。';
+  const next=elapsed<24*hour?24:48;
+  const hours=Math.max(1,Math.ceil(next-elapsed/hour));
+  return '约 '+hours+' 小时后，再次打开花园时提醒你完成待办。最多提醒 2 次。';
+}
+function showWish(){
+  const dialog=$('dialog'),n=count();
+  const details=state.settled
+    ? '<p>兰同学已收到本月助学金 <small>模拟反馈</small></p>'+btn('查看机构反馈','wishGo:feedback','primary wide')
+    : state.saved
+      ? '<div class="row">'+plant(n)+'<div class="grow"><b>'+project+'</b><p class="muted">'+['种子','发芽','发芽','抽茎','结苞','待开花'][n]+' · '+n+'/5 滴水</p>'+meter(n*20)+'<p class="wishReminder">'+reminderCopy(n)+'</p></div></div>'+btn(n===5?'让心愿开花':'去浇水',n===5?'wishGo:bloom':'wishGo:tasks','primary wide')
+      : '<p>从项目页存下一颗心愿种子。</p>'+btn('查看助学项目','wishGo:project','primary wide');
+  dialog.className='wishDialog';
+  dialog.innerHTML='<div class="row between wishHead"><h2 id="dialog-title">心愿待办</h2>'+btn('关闭','close','plain')+'</div>'+details;
+  dialog.showModal();
+}
+function remindInGarden(){
+  if(!state.savedAt||state.settled||count()===5)return;
+  const elapsed=Date.now()-state.savedAt;
+  const stage=elapsed>=172800000?2:elapsed>=86400000?1:0;
+  if(stage<=(state.reminderStage||0))return;
+  state.reminderStage=stage;persist();
+  notify('你的心愿还差 '+(5-count())+' 滴水，点左下角「心愿待办」继续。');
+}
+const ready=(fallback='')=>count()===5?btn('让心愿开花','go:bloom','primary wide'):fallback?btn(fallback,'go:tasks','primary wide'):'';
+function taskPage(){
+  const n=count();
+  const calendar=['30','01','02','03','04','05','06'].map((d,i)=>'<span>'+'一二三四五六日'[i]+'<b>'+d+'</b></span>').join('');
+  return card('<h1>日行一善</h1><small>正在为「乌蒙山区助学」浇水</small><div class="days" aria-label="演示周历">'+calendar+'</div><div class="row green" id="progress">'+plant(n)+'<div class="grow"><b>'+n+'/5 滴水</b>'+meter(n*20)+'</div></div>','soft')+card('<h2>每天做好事</h2>'+taskList.map(([id,label,desc,glyph])=>'<div class="task" data-task="'+id+'">'+btn('<span class="glyph">'+icon(glyph)+'</span><span class="grow"><b>'+label+'</b><br><small>'+desc+'</small></span><small>'+(state.done[id]?(id==='caption'?'待多人核验':'已浇水'):'+1 滴')+'</small>'+(state.done[id]?'':icon('next')),'open:'+id,'row',state.done[id]?'disabled':'aria-expanded="'+(open===id)+'" aria-controls="task-'+id+'"')+'<div id="task-'+id+'" class="taskbody '+(open===id?'open':'')+'" '+(open===id?'':'inert')+'><div class="clip"><div class="inner">'+(state.done[id]?'':taskContent(id))+'</div></div></div></div>').join(''))+'<div id="ready">'+ready()+'</div>';
+}
+function bloomPage(){
+  return card('<span class="badge">模拟结算</span><h1>心愿开花了</h1>'+plant(5,'large flower')+'<b>'+project+'</b>','soft center')+card('<h2>爱心企业公益金</h2><p class="amount">200 元</p><p class="story">模拟从爱心企业公益金池出资，对应 1 名学生 1 个月学习生活费。</p><div class="meta row between"><b>小红花</b><strong>+3</strong></div><div class="meta row between"><b>模拟项目进度</b><span id="pct">'+pct(left())+'%</span></div>'+meter(pct(left()),'模拟项目进度')+'<small>结算前 '+pct(82935)+'% · 结算后还差 '+money(left())+' 元</small>','enter')+btn('查看机构反馈','go:feedback','primary wide')+'<p class="center">'+btn('返回项目页','go:project','plain')+'</p>';
+}
+const reset=()=>'<p class="center">'+btn('重置演示','reset','reset')+'</p>';
+function feedbackPage(){
+  return art('letter')+card('<span class="badge">模拟机构反馈</span><h1>兰同学已收到本月助学金</h1><p class="story">本月助学款用于补贴学习用品和在校生活开支。</p><p class="muted">古蔺县点燃公益发展中心 · 模拟落款<br>'+date(state.settled)+'</p>','enter')+(state.archive?btn('查看好事记录','go:records','primary wide'):btn('归档到好事记录','archive','primary wide'))+reset();
+}
+function minePage(){
+  return card('<div class="row">'+plant(5,'flower')+'<div><h1>公益伙伴</h1><small>小红花 '+(state.settled?3:0)+'</small></div></div>','soft')+'<div class="grid">'+card('<small>答题</small><h2>'+Number(Boolean(state.done.quiz))+' 次</h2>')+btn('<small>全部记录</small><h2>'+(count()+Number(Boolean(state.archive)))+' 件</h2>','go:records','card')+'</div>'+card(btn(icon('list')+' 好事记录','go:records','plain wide')+btn(icon('garden')+' 我的花园','go:garden','plain wide'))+card(reset());
+}
+function recordsPage(){
+  const records=taskList.filter(([id])=>state.done[id]).map(([id,label])=>[id==='caption'?'字幕校对 · 待多人核验':label,({quiz:'答题',steps:'捐步'})[id]||'更多好事',state.done[id]]);
+  records.sort((a,b)=>b[2].localeCompare(a[2]));
+  if(state.archive) records.unshift(['心愿达成 · '+project,'心愿',state.archive]);
+  const selected=records.filter(([,category])=>filter==='全部'||category===filter);
+  return '<div class="filters">'+['全部','心愿','捐款','捐步','答题','更多好事'].map(x=>btn(x,'filter:'+x,x===filter?'primary':'','aria-pressed="'+(x===filter)+'"')).join('')+'</div>'+card(selected.map(([label,category,when])=>'<div class="meta row"><span class="glyph">'+icon(category==='心愿'?'garden':'list')+'</span><div><b>'+label+'</b><br><small>'+date(when)+' · 演示</small></div></div>').join('')||'<p class="muted">暂无记录</p>')+reset();
+}
+const pages={project:['项目详情',projectPage,'home'],home:['腾讯公益',homePage],garden:['小红花花园',gardenPage],tasks:['日行一善',taskPage,'garden'],bloom:['心愿达成',bloomPage,'garden'],feedback:['项目反馈',feedbackPage,'bloom'],mine:['我的',minePage],records:['全部好事记录',recordsPage,'mine']};
+function navigation(tab,position){
+  return '<nav class="tabs" aria-label="主导航"><span class="thumb" style="transform:'+position+'"></span>'+[['home','首页'],['garden','花园'],['mine','我的']].map(([id,label],i)=>btn(icon(id)+label,'go:'+id,'',tab===i?'aria-current="page"':'')).join('')+'</nav>';
+}
+function render(){
+  const [title,view,back]=pages[state.page];
+  $('header').innerHTML=(back?btn(icon('back'),'go:'+back,'plain','aria-label="返回"'):'<span></span>')+'<strong>'+title+'</strong><span class="badge">概念演示</span>';
+  $('main').innerHTML=view();
+  $('main').classList.toggle('garden-screen',state.page==='garden');
+  if(state.page==='garden')remindInGarden();
+  if(state.page==='home') $('.search input').value=query;
+  if(state.page==='project'){
+    $('footer').innerHTML='<div class="row between save" '+(!state.saved?'style="view-transition-name:wish"':'')+'><span>'+(state.settled?'心愿已开花，机构反馈已送达。':state.saved?'心愿已存入花园。':'暂时不方便捐款？把心愿存进花园，用行动慢慢帮她。')+'</span>'+btn(state.settled?'查看反馈':state.saved?'查看心愿':'存进花园',state.settled?'go:feedback':state.saved?'go:garden':'save','primary')+'</div><div class="donate">'+btn('一起捐','donation','plain')+btn('每月一捐','donation')+btn('捐一笔','donation','primary')+'</div>';
+    $('footer').insertAdjacentHTML('beforeend',navigation(0,'translateX(0%)'));
+  }else{
+    const tab=['mine','records'].includes(state.page)?2:['garden','tasks','bloom','feedback'].includes(state.page)?1:0;
+    const old=$('.thumb')?.style.transform||'translateX('+tab*100+'%)';
+    $('footer').innerHTML=navigation(tab,old);
+    const thumb=$('.thumb');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>thumb.style.transform='translateX('+tab*100+'%)'));
+  }
+  const phase=['project','garden','tasks','bloom','feedback'].indexOf(state.page);
+  $('.guide').innerHTML='<h2>心愿待办</h2><small>从一次善意，到一份助学反馈。</small><ol>'+['查看助学项目','把心愿存进花园','用五件好事浇水','开花与模拟结算','查看反馈并归档'].map((x,i)=>'<li '+(i===phase?'aria-current="step"':'')+'>'+x+'</li>').join('')+'</ol>';
+}
+function animate(start,end,update){
+  cancelAnimationFrame(frame);
+  if(reduce.matches){update(end);return;}
+  const begin=performance.now();
+  const tick=now=>{
+    const t=Math.min((now-begin)/510,1);
+    update(t===1?end:start+(end-start)*(1-(1-t)**3));
+    if(t<1)frame=requestAnimationFrame(tick);
+  };
+  frame=requestAnimationFrame(tick);
+}
+function go(page,task=''){
+  if(!Object.hasOwn(pages,page))return;
+  if(page==='tasks'&&!state.saved)page='project';
+  if(['bloom','feedback'].includes(page)&&count()!==5)page='garden';
+  if(page==='feedback'&&!state.settled)page='bloom';
+  cancelAnimationFrame(frame);syncing=false;
+  const settlement=page==='bloom'&&!state.settled;
+  if(settlement)state.settled=new Date().toISOString();
+  state.page=page;open=task;filter='全部';persist();render();window.scrollTo(0,0);
+  if(settlement){
+    const label=$('#pct'),bar=$('main .meter i');
+    bar.style.width=pct(82935)+'%';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width=pct(left())+'%'));
+    animate(Number(pct(82935)),Number(pct(left())),n=>label.textContent=n.toFixed(1)+'%');
+  }
+}
+function notify(text){
+  clearTimeout(toastTimer);$('#toast').textContent=text;
+  toastTimer=setTimeout(()=>$('#toast').textContent='',4200);
+}
+function modal(title,copy,actions){
+  $('dialog').className='';
+  $('dialog').innerHTML='<h2 id="dialog-title">'+title+'</h2><p class="story">'+copy+'</p><div class="row">'+actions+'</div>';
+  $('dialog').showModal();
+}
+function toggle(id){
+  open=open===id?'':id;
+  document.querySelectorAll('.task').forEach(row=>{
+    const active=row.dataset.task===open;
+    row.firstElementChild.setAttribute('aria-expanded',active);
+    const body=row.querySelector('.taskbody');
+    body.classList.toggle('open',active);body.inert=!active;
+  });
+}
+function finish(id){
+  if(state.page!=='tasks'||state.done[id]||!taskList.some(x=>x[0]===id))return;
+  if((id==='caption'&&!state.edits.every(Boolean))||(id==='steps'&&!state.steps))return;
+  state.done[id]=new Date().toISOString();persist();
+  const row=$('[data-task="'+id+'"]'),trigger=row.firstElementChild;
+  trigger.disabled=true;trigger.setAttribute('aria-expanded','false');
+  trigger.querySelector(':scope > small').textContent=id==='caption'?'待多人核验':'已浇水';
+  trigger.querySelector(':scope > svg')?.remove();
+  const body=row.querySelector('.taskbody');
+  body.classList.remove('open');body.inert=true;open='';
+  const progress=$('#progress'),n=count();
+  progress.firstElementChild.outerHTML=plant(n,'water');
+  const plantDisplay=progress.querySelector('.plant');
+  if(plantDisplay?.insertAdjacentHTML)plantDisplay.insertAdjacentHTML('beforeend','<span class="splash" aria-hidden="true"></span>');
+  progress.querySelector('b').textContent=n+'/5 滴水';
+  progress.querySelector('.meter').setAttribute('aria-valuenow',n*20);
+  progress.querySelector('.meter i').style.width=n*20+'%';
+  $('#ready').innerHTML=ready();
+  if(n===5)$('#ready').scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'});
+  notify(id==='caption'?'演示浇水 +1。字幕将与另外 2 位志愿者比对一致后生效。':'已给心愿浇水 +1');
+}
+document.addEventListener('submit',e=>{
+  if(!e.target.matches('.search'))return;
+  e.preventDefault();query=new FormData(e.target).get('q').trim();render();$('.search input').focus();
+});
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-act]');
+  if(!button||button.disabled)return;
+  const [action,id,result]=button.dataset.act.split(':');
+  switch(action){
+    case 'go':go(id);break;
+    case 'wish':showWish();break;
+    case 'wishGo':$('dialog').close();go(id);break;
+    case 'entry':
+      if(state.saved&&!state.settled)go('tasks',state.done[id]?'':id);
+      else{go(state.settled?'garden':'project');if(!state.settled)notify('存下心愿后，可用日行一善给它浇水。');}
+      break;
+    case 'save':{
+      if(state.saved)break;
+      state.saved=true;state.savedAt=Date.now();persist();
+      const move=()=>go('garden');
+      if(document.startViewTransition&&!reduce.matches)document.startViewTransition(move);
+      else move();
+      notify('已存进花园，心愿种子种下了。');break;
+    }
+    case 'open':toggle(id);break;
+    case 'edit':{
+      const [a,b,c,d]=lines[id];
+      modal('选择正确的写法',a+'____'+d,btn(b,'fix:'+id+':no')+btn(c,'fix:'+id+':yes')+btn('取消','close','plain'));break;
+    }
+    case 'fix':
+      $('dialog').close();
+      if(result==='yes'){
+        state.edits[id]=true;persist();
+        const word=$('[data-act="edit:'+id+'"]');
+        word.textContent=lines[id][2];word.setAttribute('aria-pressed','true');
+        $('[data-act="done:caption"]').disabled=!state.edits.every(Boolean);
+      }else notify('再读一遍这句字幕试试。');
+      break;
+    case 'retry':notify(id==='animal'?'找找带白色斑点和细长腿的动物。':'再想一想，可以重新选择。');break;
+    case 'sync':{
+      if(syncing||state.steps)break;
+      syncing=true;button.disabled=true;
+      const number=$('#steps');
+      animate(0,6214,n=>{
+        number.textContent=Math.round(n).toLocaleString('en-US');
+        if(n===6214){
+          syncing=false;state.steps=true;persist();
+          $('#step-status').textContent='已达标，可确认捐步';
+          button.dataset.act='done:steps';button.textContent='确认捐步';button.disabled=false;
+        }
+      });break;
+    }
+    case 'done':finish(id);break;
+    case 'archive':if(state.settled&&!state.archive){state.archive=new Date().toISOString();persist();}go('records');break;
+    case 'filter':filter=id;$('main').innerHTML=recordsPage();$('[aria-pressed="true"]').focus();break;
+    case 'donation':modal('捐款操作演示','本页金额均为模拟。可把心愿存进花园，用日常行动体验助学路径。',btn('知道了','close','primary'));break;
+    case 'reset':modal('重置演示？','本次保存的心愿、浇水进度和好事记录将清除。',btn('取消','close')+btn('确认重置','confirm','primary'));break;
+    case 'confirm':$('dialog').close();state=initial();query='';go('project');notify('演示已重置。');break;
+    case 'close':$('dialog').close();break;
+  }
+});
+if(!Object.hasOwn(pages,state.page)||(!state.saved&&['tasks','bloom','feedback'].includes(state.page)))state.page='project';
+if(state.saved&&!state.savedAt){state.savedAt=Date.now();persist();}
+render();
+</script>
+</body></html>
