@@ -259,3 +259,43 @@ footer { background: var(--paper); border-color: var(--line); padding-inline: 12
   .homeHero h1 { font-size: 29px; }
   .task > button > small { font-size: 11px; }
 }
+
+.garden-animation, .garden-motes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.garden-animation[hidden] { display: none; }
+
+.garden-motes i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size, 3px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffedab;
+  box-shadow: 0 0 7px 1px #ffc76b88;
+  opacity: 0;
+  animation: garden-drift var(--period, 7s) var(--delay, 0s) linear infinite;
+  animation-play-state: paused;
+}
+.garden-playing .garden-motes i { animation-play-state: running; }
+.garden-motes i:nth-child(1) { --x: 19%; --y: 36%; --period: 8s; --delay: -.6s; }
+.garden-motes i:nth-child(2) { --x: 42%; --y: 58%; --period: 6.5s; --delay: -3.2s; --size: 4px; }
+.garden-motes i:nth-child(3) { --x: 64%; --y: 72%; --period: 8.2s; --delay: -5s; }
+.garden-motes i:nth-child(4) { --x: 79%; --y: 47%; --period: 6s; --delay: -1.7s; }
+.garden-motes i:nth-child(5) { --x: 29%; --y: 68%; --period: 9s; --delay: -6.2s; }
+.garden-motes i:nth-child(6) { --x: 56%; --y: 32%; --period: 7.2s; --delay: -3s; --size: 2px; }
+@keyframes garden-drift {
+  0% { opacity: 0; transform: translate(0, 10px) scale(.65); }
+  25% { opacity: .66; transform: translate(5px, 2px); }
+  57% { opacity: .38; transform: translate(-2px, -12px) scale(.85); }
+  76% { opacity: .85; }
+  100% { opacity: 0; transform: translate(10px, -25px) scale(.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden-animation, .garden-motes { display: none; }
+}

@@ -16,8 +16,9 @@
 .gardenScene .wishLaunch{background:transparent;border:0;padding:4px;text-shadow:0 1px 5px #18352d}.wishLaunch .icon{width:48px;height:48px;padding:11px;background:#d0dfabc4;border:1px solid #fffadccc;color:#254b38;filter:drop-shadow(0 3px 6px #193b3860)}.garden-screen .gardenScene{min-height:min(420px,calc(100dvh - 152px))}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.001ms!important}}
 </style>
-<link rel="stylesheet" href="styles.css?v=mailbox">
+<link rel="stylesheet" href="styles.css?v=garden-motion">
 <script src="guide.js?v=mailbox"></script>
+<script src="garden-motion.js"></script>
 </head>
 <body><div class="app"><header></header><main></main><footer></footer></div><div id="toast" role="status"></div><dialog aria-labelledby="dialog-title"></dialog>
 <script>
@@ -37,6 +38,7 @@ try {
 } catch {}
 let open='',filter='全部',query='',toastTimer,frame,syncing=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let stopGardenMotion = () => {};
 const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch{}};
 const count=()=>Object.keys(state.done).length;
 const left=()=>82935-(state.settled?20000:0);
@@ -100,7 +102,8 @@ function gardenPage(){
   const flowerCount=state.settled?3:0;
   const progress=status?'<span class="wish-status">'+status+'</span>':'';
   const mailbox='<img class="mailbox-art" src="assets/mailbox.webp" width="208" height="400" alt=""><b>心愿待办</b>'+progress;
-  return '<div class="art gardenScene"><img class="garden-backdrop" src="assets/garden.webp" width="760" height="1140" alt="暖阳下的林间花园，有池塘、花屋、橘猫和小红花"><div class="gardenHud"><span>'+icon('garden')+' 小红花 '+flowerCount+'</span></div><span class="shop-sign">花花小铺</span><span class="mature">还剩 22 小时成熟</span>'+btn(mailbox,'wish','wishLaunch','aria-haspopup="dialog"')+'</div>';
+  const movement='<canvas class="garden-animation" aria-hidden="true" hidden></canvas><div class="garden-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  return '<div class="art gardenScene"><img class="garden-backdrop" src="assets/garden.webp" width="760" height="1140" alt="暖阳下的林间花园，有池塘、花屋、橘猫和小红花">'+movement+'<div class="gardenHud"><span>'+icon('garden')+' 小红花 '+flowerCount+'</span></div><span class="shop-sign">花花小铺</span><span class="mature">还剩 22 小时成熟</span>'+btn(mailbox,'wish','wishLaunch','aria-haspopup="dialog"')+'</div>';
 }
 function reminderCopy(n){
   if(n===5)return '已浇满 5 滴水，可以让心愿开花了。';
@@ -162,10 +165,15 @@ function navigation(tab,position){
 function render(){
   const [title,view,back]=pages[state.page];
   $('header').innerHTML=(back?btn(icon('back'),'go:'+back,'plain','aria-label="返回"'):'<span></span>')+'<strong>'+title+'</strong><span class="badge">概念演示</span>';
+  stopGardenMotion();
+  stopGardenMotion = () => {};
   $('main').innerHTML=view();
   $('.app').dataset.page=state.page;
   $('main').classList.toggle('garden-screen',state.page==='garden');
-  if(state.page==='garden')remindInGarden();
+  if(state.page==='garden'){
+    if(typeof mountGardenMotion==='function')stopGardenMotion=mountGardenMotion($('.gardenScene'));
+    remindInGarden();
+  }
   if(state.page==='home') $('.search input').value=query;
   if(state.page==='project'){
     $('footer').innerHTML='<div class="row between save" '+(!state.saved?'style="view-transition-name:wish"':'')+'><span>'+(state.settled?'心愿已开花，机构反馈已送达。':state.saved?'心愿已存入花园。':'暂时不方便捐款？把心愿存进花园，用行动慢慢帮她。')+'</span>'+btn(state.settled?'查看反馈':state.saved?'查看心愿':'存进花园',state.settled?'go:feedback':state.saved?'go:garden':'save','primary')+'</div><div class="donate">'+btn('一起捐','donation','plain')+btn('每月一捐','donation')+btn('捐一笔','donation','primary')+'</div>';
